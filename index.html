@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spesial Untuk Kamu ❤️</title>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Sacramento&display=swap" rel="stylesheet">
-  <!-- Library heic2any untuk menampilkan foto .heic otomatis di Chrome/Android/Windows -->
   <style>
     * {
       box-sizing: border-box;
@@ -316,32 +315,6 @@
     const audio = document.getElementById("bg-music");
     const playPauseBtn = document.getElementById("play-pause-btn");
     let charIndex = 0;
-
-    // Konversi otomatis file .heic/.HEIC ke JPEG di browser agar tampil di Chrome, Windows, dan Android
-    async function renderHeicImages() {
-      const heicImgs = document.querySelectorAll("img[data-heic]");
-      for (const img of heicImgs) {
-        const fileUrl = img.getAttribute("data-heic");
-        try {
-          const response = await fetch(fileUrl);
-          if (!response.ok) continue;
-          const blob = await response.blob();
-          if (typeof heic2any !== "undefined") {
-            const convertedBlob = await heic2any({
-              blob: blob,
-              toType: "image/jpeg",
-              quality: 0.85
-            });
-            const finalBlob = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
-            img.src = URL.createObjectURL(finalBlob);
-          }
-        } catch (err) {
-          console.warn("Gagal konversi HEIC (pastikan dibuka lewat http/https, bukan file://):", fileUrl, err);
-        }
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", renderHeicImages);
 
     function openSurprise() {
       document.getElementById("intro-screen").classList.add("hidden");
